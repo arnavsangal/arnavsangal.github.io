@@ -16,10 +16,10 @@
     const fixed = p => p && { swap: 0, rag: 1, credit: 2 }[p.art];
     let tone;
     const tones = big.map((p, i) => tone = fixed(p) ?? [0, 1, 2].find(t => t !== tone && t !== fixed(big[i + 1])));
-    $('cards').innerHTML = big.map((p, i) => `<article class="card tone${tones[i]}${p.image || p.art ? '' : ' plain'}">
+    $('cards').innerHTML = big.map((p, i) => `<article data-p class="card tone${tones[i]}${p.image || p.art ? '' : ' plain'}">
       <div class="txt"><h3>${esc(p.name)}</h3><p class="lead">${esc(p.line)}</p><p>${esc(p.text)}</p><p class="meta">${esc(p.when)}</p>${tags([...p.skills, ...(p.tools || [])])}
       <a class="btn" href="${esc(p.link)}">${p.link.includes('github.com') ? esc(p.name) + ' on GitHub' : 'Visit ' + esc(p.name)}</a></div>${picture(p)}</article>`).join('');
-    $('rows').innerHTML = small.map(p => `<li><a href="${esc(p.link)}"><b>${esc(p.name)}</b><span>${esc(p.line)}</span></a>${tags([...p.skills, ...(p.tools || [])])}</li>`).join('');
+    $('rows').innerHTML = small.map(p => `<li data-p><a href="${esc(p.link)}"><b>${esc(p.name)}</b><span>${esc(p.line)}</span></a>${tags([...p.skills, ...(p.tools || [])])}</li>`).join('');
     $('rest').hidden = !small.length;
     $('rest').firstChild.hidden = !big.length;
   }
@@ -40,18 +40,23 @@
   const month = s => { if (s === 'now') { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); } const [y, m] = s.split('-'); return y * 12 + (m - 1); };
   const say = (s, year = true) => s === 'now' ? 'now' : MONTHS[month(s) % 12] + (year ? ' ' + s.slice(0, 4) : '');
   const first = Math.min(...C.experience.map(j => month(j.from))), end = Math.max(...C.experience.map(j => month(j.to))) + 1;
-  const label = n => MONTHS[n % 12].slice(0, 3) + ' ' + Math.floor(n / 12);
-  $('years').innerHTML = `<span>${label(first)}</span><span>${label(end - 1)}</span>`;
+  const y0 = Math.floor(first / 12), y1 = Math.floor((end - 1) / 12), span = Array.from({ length: end - first }, (_, i) => first + i);
+  $('years').textContent = y0 === y1 ? y0 : `${y0} to ${y1}`;
+  // A name over every month. Past a year or so there is only room for some of them, and each January shows its year.
+  const every = Math.ceil(span.length / 12);
+  const monthName = (n, i) => i % every ? '' : n % 12 === 0 && i ? Math.floor(n / 12) : MONTHS[n % 12].slice(0, 3);
   $('jobs').innerHTML = C.experience.map(j => {
-    const a = (month(j.from) - first) / (end - first) * 100, w = (month(j.to) + 1 - month(j.from)) / (end - first) * 100, c = j.compare;
-    return `<article class="role"><div class="track" data-p><i style="left:${a}%;width:${w}%"></i></div>
+    const c = j.compare, mine = n => n >= month(j.from) && n <= month(j.to) ? 'job' : '';
+    return `<article class="role"><div class="cal" aria-hidden="true" style="--n:${span.length}">
+        <div class="months">${span.map((n, i) => `<span class="${mine(n)}">${monthName(n, i)}</span>`).join('')}</div>
+        <div class="track">${span.map(n => `<i class="${mine(n)}"></i>`).join('')}</div></div>
       <header><h3>${esc(j.role)}</h3><p>${esc(j.company)}<br>${say(j.from, j.from.slice(0, 4) !== j.to.slice(0, 4))} to ${say(j.to)}</p></header>
       <div>${c ? `<div class="cmp" data-p style="--left:${+c.after}"><p><b>${esc(c.title)}</b>, ${esc(c.note)}</p><div><span>Before</span><i></i></div><div><span>After</span><i class="after"></i></div></div>` : ''}
-      <ul>${j.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></article>`;
+      <ul>${j.did.map(d => `<li data-p>${esc(d)}</li>`).join('')}</ul></div></article>`;
   }).join('');
 
   $('set').innerHTML = C.skills.map(([k, v]) => `<div data-p><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-  $('creds').innerHTML = C.results.map(([k, v]) => `<div><b>${esc(k)}</b><p>${esc(v)}</p></div>`).join('');
+  $('creds').innerHTML = C.results.map(([k, v]) => `<div data-p><b>${esc(k)}</b><p>${esc(v)}</p></div>`).join('');
   $('next').textContent = C.learning;
   $('ask').textContent = C.contact.title;
   $('based').textContent = C.contact.text;
@@ -63,25 +68,10 @@
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = t => t * t * (3 - 2 * t);
 
+  // Scroll animations: ball.js sets --p on every [data-p] element as it comes into view, and style.css does the rest
   if (still) document.documentElement.classList.add('still');
-  else {
-    // Scroll animations: --s is how far the opening has scrolled away,
-    // --p is how far each marked element has come into view. style.css does the rest.
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const vh = innerHeight, hero = $('hero');
-      hero.style.setProperty('--s', clamp(scrollY / hero.offsetHeight).toFixed(3));
-      for (const el of document.querySelectorAll('main [data-p]')) {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--p', clamp((vh * .98 - r.top) / (vh * .5 + Math.min(r.height, vh) * .3)).toFixed(3));
-      }
-    };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    queue();
-
+  startBall(still);
+  if (!still) {
     // Menu links glide to their section; any scroll input from the visitor takes over
     let glide = 0;
     for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, () => { glide++; }, { passive: true });

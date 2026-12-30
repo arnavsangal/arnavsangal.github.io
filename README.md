@@ -20,5 +20,6 @@ After a change, raise the `?v=` number next to the files in `index.html`, so ret
 - `content.js`: the words
 - `index.html`: the page structure and drawings
 - `style.css`: the design, with all colours at the top
-- `script.js`: builds the page and runs the animations
+- `script.js`: builds the page from `content.js`
+- `ball.js`: the rolling ball and the scroll animations
 - `preview.png`: the image shown when the link is shared

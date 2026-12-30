@@ -18,9 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
+<!-- The ball and its trail sit between the section backgrounds and the content -->
+<div id="rail" aria-hidden="true"><canvas id="trail"></canvas><canvas id="ball"></canvas></div>
 <a class="skip" href="#work">Skip to projects</a>
 
 <header>
@@ -80,36 +82,36 @@
 
   <section class="band work" id="work">
     <div class="wrap">
-      <div class="top"><h2>Projects by skill</h2><div class="filter" id="filter" role="group" aria-label="Show projects by skill"></div></div>
+      <div class="top"><h2 data-p>Projects by skill</h2><div class="filter" id="filter" role="group" aria-label="Show projects by skill"></div></div>
       <div class="stack" id="cards"></div>
-      <div id="rest"><h3 class="more">More projects</h3><ul class="rows" id="rows"></ul></div>
+      <div id="rest"><h3 class="more" data-p>More projects</h3><ul class="rows" id="rows"></ul></div>
       <noscript><p>My projects are on <a href="https://github.com/arnavsangal">GitHub</a>.</p></noscript>
     </div>
   </section>
 
   <section class="band exp" id="experience">
     <div class="wrap">
-      <h2>Experience</h2>
-      <div class="year" id="years" aria-hidden="true"></div>
+      <h2 data-p>Experience</h2>
+      <p class="year" id="years"></p>
       <div id="jobs"></div>
     </div>
   </section>
 
   <section class="band skills" id="skills">
     <div class="wrap">
-      <h2>Skills</h2>
+      <h2 data-p>Skills</h2>
       <dl class="set" id="set"></dl>
       <div class="creds" id="creds"></div>
-      <p class="next" id="next"></p>
+      <p class="next" data-p id="next"></p>
     </div>
   </section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <h2 id="ask"></h2>
+    <h2 id="ask" data-p></h2>
     <p id="based"></p>
-    <p class="mail"><a id="mail" href="mailto:arnavsangal751@gmail.com">arnavsangal751@gmail.com</a></p>
+    <p class="mail" data-p><a id="mail" href="mailto:arnavsangal751@gmail.com">arnavsangal751@gmail.com</a></p>
     <p class="btns" id="ways"><button class="btn" id="copy" type="button">Copy email</button></p>
   </div>
 </footer>
@@ -163,7 +165,8 @@
             <div class="stamp">Blocked<small>Sent for approval</small></div>
           </div></template>
 
-<script src="content.js?v=6"></script>
-<script src="script.js?v=6"></script>
+<script src="content.js?v=7"></script>
+<script src="ball.js?v=7"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
