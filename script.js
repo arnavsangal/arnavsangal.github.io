@@ -1,5 +1,7 @@
 {
-  const SUN = '#ffc629', PLUM = '#2a0f2e', RED = '#f2401d', PINK = '#ffb3c7', WHITE = '#ffffff';
+  // Colours come from the variables at the top of style.css
+  const css = getComputedStyle(document.documentElement);
+  const [MAIN, DARK, ACCENT, SOFT, PAPER] = ['main', 'dark', 'accent', 'soft', 'paper'].map(n => css.getPropertyValue('--' + n).trim());
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const mix = (a, b, t) => a + (b - a) * t;
@@ -53,21 +55,21 @@
     const boxes = [], ticks = [];
     for (let i = 0; i < 70; i++) {
       const x = i % 10, y = Math.floor(i / 10);
-      boxes.push({ x, y, w: .86, h: .86, c: PLUM });
+      boxes.push({ x, y, w: .86, h: .86, c: DARK });
       for (const [a, b] of [[.2, .42], [.33, .55], [.46, .42], [.59, .29]])
-        ticks.push({ x: x + a, y: y + b, w: .15, h: .15, c: SUN });
+        ticks.push({ x: x + a, y: y + b, w: .15, h: .15, c: MAIN });
     }
     return fill([...boxes, ...ticks], 10, 7);
   }
 
   function orders() { // spreadsheet rows on the left, one order per customer on the right
-    const t = [], who = [0, 1, 0, 2, 1, 0, 2, 1, 2], col = [RED, PLUM, SUN];
+    const t = [], who = [0, 1, 0, 2, 1, 0, 2, 1, 2], col = [ACCENT, DARK, MAIN];
     for (let y = 0; y < 3; y++) t.push({ x: 7.6, y: y * 3.5, w: 4.4, h: 3, c: col[y] });
-    for (let x = 0; x < 3; x++) t.push({ x: x * 2.1, y: 0, w: 2, h: .85, c: PINK });
+    for (let x = 0; x < 3; x++) t.push({ x: x * 2.1, y: 0, w: 2, h: .85, c: SOFT });
     who.forEach((k, y) => { for (let x = 0; x < 3; x++) t.push({ x: x * 2.1, y: (y + 1) * 1.01, w: 2, h: .85, c: col[k] }); });
     for (let y = 0; y < 3; y++) for (let l = 0; l < 4; l++)
-      t.push({ x: 8, y: y * 3.5 + .4 + l * .6, w: l ? 3.4 - l * .4 : 1.6, h: l ? .22 : .36, c: y === 1 ? WHITE : y ? PLUM : WHITE });
-    for (let i = 0; i < 3; i++) t.push({ x: 6.55 + i * .3, y: 4.95, w: .2, h: .2, c: PLUM });
+      t.push({ x: 8, y: y * 3.5 + .4 + l * .6, w: l ? 3.4 - l * .4 : 1.6, h: l ? .22 : .36, c: y === 1 ? PAPER : y ? DARK : PAPER });
+    for (let i = 0; i < 3; i++) t.push({ x: 6.55 + i * .3, y: 4.95, w: .2, h: .2, c: DARK });
     return fill(t, 12, 10);
   }
 
@@ -76,18 +78,18 @@
     const t = [];
     for (let i = 0; i < N - 1; i++) {
       const r = 4.9 * Math.sqrt((i + .5) / N), a = i * 2.39996, s = .1 + noise(i) * .13;
-      t.push({ x: 5 + r * Math.cos(a), y: 5 + r * Math.sin(a), w: s, h: s, c: PINK });
+      t.push({ x: 5 + r * Math.cos(a), y: 5 + r * Math.sin(a), w: s, h: s, c: SOFT });
     }
     const near = t.filter(p => Math.hypot(p.x - Q[0], p.y - Q[1]) > 1.1)
       .sort((a, b) => Math.hypot(a.x - Q[0], a.y - Q[1]) - Math.hypot(b.x - Q[0], b.y - Q[1])).filter((_, i) => i % 7 === 0).slice(0, 6);
-    near.forEach(p => { p.w = p.h = .42; p.c = SUN; });
-    t.push({ x: Q[0] - .4, y: Q[1] - .4, w: .8, h: .8, c: RED });
+    near.forEach(p => { p.w = p.h = .42; p.c = MAIN; });
+    t.push({ x: Q[0] - .4, y: Q[1] - .4, w: .8, h: .8, c: ACCENT });
     const s = fill(t, 10, 10); s.near = near; return s;
   }
 
-  const wide = word(['ARNAV'], PLUM, RED), tall = word(['AR', 'NAV'], PLUM, RED);
+  const wide = word(['ARNAV'], DARK, ACCENT), tall = word(['AR', 'NAV'], DARK, ACCENT);
   const pics = [wide, tests(), orders(), passages()];
-  const BG = [SUN, PINK, WHITE, PLUM].map(rgb);
+  const BG = [MAIN, SOFT, PAPER, DARK].map(rgb);
   const pt = {};
 
   // Where a picture sits on screen: across the top for the name, right half (or top half on phones) otherwise
@@ -119,7 +121,7 @@
 
     const link = clamp((P - 2.8) * 5);
     if (link) {
-      g.strokeStyle = SUN; g.lineWidth = 2;
+      g.strokeStyle = MAIN; g.lineWidth = 2;
       for (const p of pics[3].near) {
         const x = b.x + Q[0] * b.u, y = b.y + Q[1] * b.u;
         g.beginPath(); g.moveTo(x, y);
@@ -148,7 +150,7 @@
   }
 
   // Footer: tiles gather into a greeting
-  const hi = word(['SAY HI'], SUN, RED), bye = document.getElementById('bye');
+  const hi = word(['SAY HI'], MAIN, ACCENT), bye = document.getElementById('bye');
   function drawBye(p) {
     const [g, W, H] = size(bye), u = Math.min(W / hi.w, H / hi.h);
     g.clearRect(0, 0, W, H);
