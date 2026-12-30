@@ -92,11 +92,13 @@
   const BG = [MAIN, SOFT, PAPER, DARK].map(rgb);
   const pt = {};
 
+  const hero = document.querySelector('.hero');
+  const heroTop = () => still ? hero.querySelector('div').offsetTop : hero.offsetTop;
   // Where a picture sits on screen: across the top for the name, right half (or top half on phones) otherwise
   function place(pic, k, W, H) {
     const small = W <= 820, gut = Math.max(W * .05, 20, W / 2 - 620);
     let x, y, w, h;
-    if (k === 0) { x = gut; w = W - gut * 2; y = 88; h = small ? H * .36 : H * .47; }
+    if (k === 0) { x = gut; w = W - gut * 2; y = 88; h = small ? Math.min(H * .36, heroTop() - y - 24) : H * .47; }
     else if (small) { x = gut; w = W - gut * 2; y = 82; h = H * .53 - 82 - 28; }
     else { x = W * .5; w = W - gut - x; y = H * .16; h = H * .72; }
     const u = Math.min(w / pic.w, h / pic.h);
