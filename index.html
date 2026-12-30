@@ -17,8 +17,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23b3c0cb'/%3E%3Cpath fill='%2329343f' d='M2 1h3v1H2zM1 2h1v4H1zM5 2h1v4H5zM2 3h3v1H2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -37,53 +37,85 @@
 </header>
 
 <main id="top">
-  <!-- Pinned scene: one set of tiles rearranges into four pictures as you scroll -->
-  <div class="stage" id="stage">
-    <div class="pin">
-      <canvas id="tiles" aria-hidden="true"></canvas>
-
-      <section class="panel hero">
-        <div>
-          <h1>Arnav Sangal is a software developer who builds, tests and supports what ships.</h1>
-        </div>
-        <div>
-          <p>Computer science graduate, class of 2026. I work in React, Python and Java, and write extensions for Microsoft Dynamics 365 Business Central.</p>
-          <p class="btns"><a class="btn" href="#work">See projects</a><a class="btn line" href="#contact">Get in touch</a></p>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>I automate the testing</h2>
-        <p>Each square stands for an end-to-end test case. I built a suite of more than 70 in Playwright and Pytest at Unisub Technologies, which took coverage to about 85%.</p>
-      </section>
-
-      <section class="panel">
-        <h2>I turn spreadsheets into sales orders</h2>
-        <p>My Business Central import reads Excel rows into a staging table, validates them, then groups the lines into one sales order per customer.</p>
-        <p><a href="https://github.com/arnavsangal/Dynamics-Business-Central/tree/HEAD/5.%20TaskExcelTempSO">View the import on GitHub</a></p>
-      </section>
-
-      <section class="panel light">
-        <h2>I make AI answer from sources</h2>
-        <p>PrepForge AI places your study notes in a vector database, finds the passages closest to a question, and answers from those passages.</p>
-      </section>
+  <!-- Words come from content.js. The text here is what shows if scripts are off. -->
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="say">
+        <p class="who" id="name">Arnav Sangal, open to roles in Delhi NCR</p>
+        <h1 id="role">Software developer</h1>
+        <p class="intro" id="intro"></p>
+        <p class="btns"><a class="btn" href="#work">See projects</a><a class="btn line" href="#contact">Get in touch</a></p>
+      </div>
+      <svg class="desk" viewBox="0 0 640 540" role="img" aria-label="A code editor with a test, a chat app and a list of passing tests">
+        <g class="w1"><g class="in">
+          <rect x="40" y="20" width="560" height="340" rx="14" fill="var(--dark)"/>
+          <g fill="var(--main)"><circle cx="66" cy="46" r="6"/><circle cx="86" cy="46" r="6"/><circle cx="106" cy="46" r="6"/></g>
+          <g class="code" font-size="22" fill="var(--paper)">
+            <text x="68" y="104"><tspan fill="var(--glow)">test</tspan>('over the limit', () =&gt; {</text>
+            <text x="94" y="140"><tspan fill="var(--main)">const</tspan> order = customer</text>
+            <text x="120" y="176">.<tspan fill="var(--glow)">placeOrder</tspan>(500)</text>
+            <text x="94" y="212"><tspan fill="var(--glow)">expect</tspan>(order.status)</text>
+            <text x="120" y="248">.<tspan fill="var(--glow)">toBe</tspan>('blocked')</text>
+            <text x="68" y="284">})</text>
+          </g>
+        </g></g>
+        <g class="w2"><g class="in">
+          <rect x="318" y="262" width="306" height="258" rx="14" fill="var(--paper)"/>
+          <path d="M318 276a14 14 0 0 1 14-14h278a14 14 0 0 1 14 14v34H318z" fill="var(--soft)"/>
+          <circle cx="346" cy="286" r="13" fill="var(--accent)"/><rect x="370" y="281" width="92" height="10" fill="var(--dark)"/>
+          <rect x="336" y="330" width="172" height="46" rx="10" fill="var(--soft)"/><rect x="352" y="344" width="128" height="7" fill="var(--dark)"/><rect x="352" y="357" width="84" height="7" fill="var(--dark)"/>
+          <rect x="440" y="390" width="166" height="46" rx="10" fill="var(--accent)"/><rect x="456" y="404" width="118" height="7" fill="var(--paper)"/><rect x="456" y="417" width="134" height="7" fill="var(--paper)"/>
+          <rect x="336" y="460" width="210" height="38" rx="8" fill="none" stroke="var(--dark)" stroke-width="2"/><rect x="558" y="460" width="48" height="38" rx="8" fill="var(--dark)"/><path d="M574 470l18 9-18 9z" fill="var(--paper)"/>
+        </g></g>
+        <g class="w3"><g class="in">
+          <rect x="10" y="324" width="270" height="186" rx="14" fill="var(--soft)"/>
+          <text x="32" y="362" font-size="21" font-weight="700" fill="var(--dark)">Tests passed</text>
+          <g fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="tick" pathLength="1" d="M34 396l8 8 15-17"/><path class="tick" pathLength="1" d="M34 432l8 8 15-17"/><path class="tick" pathLength="1" d="M34 468l8 8 15-17"/></g>
+          <g fill="var(--dark)"><rect x="74" y="392" width="150" height="8"/><rect x="74" y="428" width="176" height="8"/><rect x="74" y="464" width="118" height="8"/></g>
+        </g></g>
+      </svg>
+      <dl class="facts" id="facts"></dl>
     </div>
-  </div>
+  </section>
 
   <section class="band work" id="work">
     <div class="wrap">
-      <h2>Projects</h2>
+      <div class="top"><h2>Projects by skill</h2><div class="filter" id="filter" role="group" aria-label="Show projects by skill"></div></div>
+      <div class="stack" id="cards"></div>
+      <div id="rest"><h3 class="more">More projects</h3><ul class="rows" id="rows"></ul></div>
+      <noscript><p>My projects are on <a href="https://github.com/arnavsangal">GitHub</a>.</p></noscript>
+    </div>
+  </section>
 
-      <div class="stack">
-        <article class="card pink">
-          <div class="txt">
-            <h3>SkillBridge</h3>
-            <p class="lead">Trade a skill you have for one you want. No money changes hands.</p>
-            <p>A full-stack web app that covers the whole exchange: find a partner, agree a swap, chat live, meet on a video call with screen sharing, then rate each other.</p>
-            <p class="meta">Team of three, January to May 2026<br>React, Node.js, Socket.IO, WebRTC, PostgreSQL</p>
-            <a class="btn" href="https://github.com/arnavsangal/Skill-Bridge">SkillBridge on GitHub</a>
-          </div>
-          <svg class="art swap" data-p viewBox="0 0 520 420" role="img" aria-label="Two people on a video call, swapping guitar lessons for coding lessons">
+  <section class="band exp" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="year" id="years" aria-hidden="true"></div>
+      <div id="jobs"></div>
+    </div>
+  </section>
+
+  <section class="band skills" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl class="set" id="set"></dl>
+      <div class="creds" id="creds"></div>
+      <p class="next" id="next"></p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 id="ask"></h2>
+    <p id="based"></p>
+    <p class="mail"><a id="mail" href="mailto:arnavsangal751@gmail.com">arnavsangal751@gmail.com</a></p>
+    <p class="btns" id="ways"><button class="btn" id="copy" type="button">Copy email</button></p>
+  </div>
+</footer>
+
+<!-- Drawings used by project cards -->
+<template id="art-swap"><svg class="art swap" data-p viewBox="0 0 520 420" role="img" aria-label="Two people on a video call, swapping guitar lessons for coding lessons">
             <g class="l">
               <rect x="20" y="40" width="270" height="230" rx="14" fill="var(--dark)"/>
               <rect x="32" y="52" width="246" height="190" rx="6" fill="var(--main)"/>
@@ -107,18 +139,8 @@
               <circle cx="352" cy="234" r="4" fill="var(--dark)"/><circle cx="380" cy="234" r="4" fill="var(--dark)"/>
               <text x="246" y="372" fill="var(--paper)" font-size="15">Teaches coding</text>
             </g>
-          </svg>
-        </article>
-
-        <article class="card plum">
-          <div class="txt">
-            <h3>PrepForge AI</h3>
-            <p class="lead">Interview practice that shows where each answer came from.</p>
-            <p>A local-first assistant. It takes in Markdown, text, JSON and PDF files, splits them into overlapping chunks, retrieves the closest matches and writes a grounded answer with source references.</p>
-            <p class="meta">Solo project, June to July 2026<br>React, Django, Ollama, ChromaDB</p>
-            <a class="btn" href="https://github.com/arnavsangal/PrepForge-AI">PrepForge AI on GitHub</a>
-          </div>
-          <svg class="art rag" data-p viewBox="0 0 520 420" role="img" aria-label="A highlighted passage in a study note becomes the source of an answer">
+          </svg></template>
+<template id="art-rag"><svg class="art rag" data-p viewBox="0 0 520 420" role="img" aria-label="A highlighted passage in a study note becomes the source of an answer">
             <g transform="rotate(-5 160 210)">
               <rect x="36" y="46" width="240" height="320" fill="var(--soft)"/>
               <path d="M236 46l40 40h-40z" fill="var(--fold)"/>
@@ -134,111 +156,14 @@
               <rect x="318" y="256" width="150" height="40" fill="var(--main)"/>
               <text x="332" y="282" fill="var(--dark)" font-size="16" font-weight="600">Source: notes</text>
             </g>
-          </svg>
-        </article>
-
-        <article class="card yellow">
-          <div class="txt">
-            <h3>Customer credit control</h3>
-            <p class="lead">Stops a sales order before it takes a customer over their limit.</p>
-            <p>A Business Central extension that checks balance plus order amount at posting. If the total is over the limit, it blocks the order and raises an approval request to accept or reject.</p>
-            <p class="meta">Personal practice project<br>AL, event subscribers, FlowFields, enums, test codeunits</p>
-            <a class="btn" href="https://github.com/arnavsangal/Dynamics-Business-Central">Business Central work on GitHub</a>
-          </div>
-          <div class="art credit" data-p role="img" aria-label="Balance plus a new order passes the credit limit, so the order is blocked and sent for approval">
+          </svg></template>
+<template id="art-credit"><div class="art credit" data-p role="img" aria-label="Balance plus a new order passes the credit limit, so the order is blocked and sent for approval">
             <div class="limit"><span>Credit limit</span></div>
             <div class="bar"><i>Balance</i><b>New order</b></div>
             <div class="stamp">Blocked<small>Sent for approval</small></div>
-          </div>
-        </article>
-      </div>
+          </div></template>
 
-      <h3 class="more">More Business Central practice</h3>
-      <ul class="list">
-        <li><b>Reference number flow</b><span>Carries a customer field through the sales order, posted documents and ledger entry.</span></li>
-        <li><b>External APIs</b><span>Calls web services with HttpClient and parses nested JSON into tables.</span></li>
-        <li><b>OAuth 2.0 tokens</b><span>Work in progress on the client-credentials flow, with caching and expiry tracking.</span></li>
-        <li><b>Employee advances</b><span>Tracks advances against a limit per employee, with an RDLC report.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="band exp" id="experience">
-    <div class="wrap">
-      <h2>Intern to team lead in six months</h2>
-
-      <div class="year" aria-hidden="true"><span>Jan 2026</span><span>Nov 2026</span></div>
-
-      <article class="role">
-        <div class="track" data-p><i style="left:0;width:54.5%"></i></div>
-        <header><h3>Developer Intern</h3><p>Unisub Technologies<br>January to June 2026</p></header>
-        <div>
-          <div class="cmp" data-p>
-            <p><b>Regression testing time</b>, cut by about 70 to 75%</p>
-            <div><span>Before</span><i></i></div>
-            <div><span>After</span><i class="after"></i></div>
-          </div>
-          <ul>
-            <li>Fixed more than 60 bugs across the interface, backend and APIs, including 15 or more critical ones.</li>
-            <li>The test suite contributed to roughly 30% fewer production defects.</li>
-            <li>Streamlined admin dashboard workflows, with about 20% less operational effort.</li>
-            <li>Contributed to Merchant Dashboard work that improved performance by about 30 to 35%.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="role">
-        <div class="track" data-p><i style="left:54.5%;width:26%"></i></div>
-        <header><h3>QA and Support Lead</h3><p>Unisub Technologies<br>July to September 2026</p></header>
-        <ul>
-          <li>Led a team of five and owned test strategy and quality sign-off before each release.</li>
-          <li>Triaged production issues and coordinated fixes with the engineering team.</li>
-          <li>Identified more than 20 product enhancements aimed at the main causes of user drop-off.</li>
-        </ul>
-      </article>
-
-      <article class="role">
-        <div class="track" data-p><i style="left:80.5%;width:19.5%"></i></div>
-        <header><h3>Business Central Junior Technical Consultant</h3><p>Dynamics Square (MPG Group)<br>September to November 2026</p></header>
-        <ul>
-          <li>Built an Excel importer for the General Journal in AL.</li>
-          <li>Added a custom customer field and carried it through to posted sales invoices.</li>
-          <li>Corrected and improved existing RDLC reports.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="band skills" id="skills">
-    <div class="wrap">
-      <h2>Skills</h2>
-      <dl>
-        <div data-p><dt>Languages</dt><dd>Java, Python, JavaScript, AL</dd></div>
-        <div data-p><dt>Web</dt><dd>React, Node.js, REST APIs, Socket.IO, WebRTC</dd></div>
-        <div data-p><dt>Data and AI</dt><dd>PostgreSQL, ChromaDB, Ollama, RAG</dd></div>
-        <div data-p><dt>Testing</dt><dd>Playwright, Pytest, regression testing</dd></div>
-        <div data-p><dt>Business Central</dt><dd>Extensions, events, RDLC reports, API pages</dd></div>
-      </dl>
-      <div class="creds">
-        <div><b>8.17</b><p>CGPA out of 10. B.Tech in Computer Science and Engineering, DIT University, Dehradun, 2022 to 2026.</p></div>
-        <div><b>100%</b><p>in Java hands-on programming on the TCS iON NQT, with 82.73% overall in the IT test.</p></div>
-        <div><b>150+</b><p>LeetCode problems solved.</p></div>
-        <div><b>94.6%</b><p>average across certifications in Java, RDBMS, front-end development and JavaScript.</p></div>
-      </div>
-      <p class="next">Now preparing for Microsoft’s Business Central Developer Associate exam, MB-820.</p>
-    </div>
-  </section>
-</main>
-
-<footer id="contact">
-  <canvas id="bye" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <h2>Hiring? I’d like to hear about it.</h2>
-    <p>I’m based in Muzaffarnagar, Uttar Pradesh, and open to roles in Delhi NCR.</p>
-    <p class="mail"><a href="mailto:arnavsangal751@gmail.com">arnavsangal751@gmail.com</a></p>
-    <p class="btns"><button class="btn" id="copy" type="button">Copy email</button><a class="btn line" href="https://www.linkedin.com/in/arnav-sangal">LinkedIn</a><a class="btn line" href="https://github.com/arnavsangal">GitHub</a></p>
-  </div>
-</footer>
-<script src="script.js?v=4"></script>
+<script src="content.js?v=6"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
