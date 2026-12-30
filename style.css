@@ -1,6 +1,6 @@
 /* --p runs 0 to 1 as an element scrolls into view (set in script.js).
    It defaults to 1, so everything is visible if the script never runs. */
-:root{color-scheme:light;--main:#cdbcc3;--dark:#3a2d38;--accent:#6b6a45;--soft:#d8d4c8;--paper:#f7f5f4;--track:#b9a5ae;--fold:#bfbaaa}
+:root{color-scheme:light;--main:#b3c0cb;--dark:#29343f;--accent:#93596a;--soft:#dacfd1;--paper:#f5f5f4;--track:#9daebb;--fold:#c0b1b5}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--dark);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -29,6 +29,23 @@ nav a{padding:0 14px;min-height:48px;display:flex;align-items:center;text-decora
 nav a:hover{text-decoration:underline}
 nav .me{font-weight:700;margin-right:auto;white-space:nowrap}
 nav .cta{background:var(--accent);color:var(--paper);font-weight:700}
+
+#links{display:flex;gap:4px}
+#menu{display:none}
+@media(max-width:640px){
+  body>header{top:0;padding:0}
+  nav{display:block;position:relative}
+  nav .me{min-height:60px;padding:0 20px;font-size:18px}
+  #links{display:grid;gap:0;padding:0 20px 20px}
+  #links a{min-height:56px;padding:0;font-size:22px;font-weight:700;border-top:1px solid color-mix(in srgb,var(--paper) 22%,transparent)}
+  #links .cta{margin-top:12px;padding:0 18px;border:0}
+  /* with scripts on, the links fold behind the Menu button */
+  .js #menu{display:flex;align-items:center;gap:10px;position:absolute;right:8px;top:6px;min-height:48px;padding:0 12px;border:0;background:none;color:inherit;font:600 16px Archivo,Arial,sans-serif;cursor:pointer}
+  .js #links:not(.open){display:none}
+  #menu i{width:20px;height:12px;border:solid currentColor;border-width:2px 0;transition:height .15s}
+  #menu[aria-expanded=true] i{height:2px;border-bottom:0}
+  html:not(.js) body>header{position:static}
+}
 
 /* pinned scene */
 .stage{height:460vh;background:var(--main)}
@@ -128,7 +145,6 @@ footer .wrap{display:grid;gap:18px}
 .mail{font-size:clamp(20px,4.4vw,48px);font-weight:700;line-height:1.2}
 .mail a{text-decoration-thickness:.07em}
 footer .btn:not(.line){background:var(--main);border-color:var(--main);color:var(--dark)}
-@media(max-width:560px){nav a:not(.me):not(.cta){display:none}}
 /* sliding elements must not widen the page on phones (clip keeps sticky working) */
 main,footer,.band{overflow-x:clip}
 [tabindex="-1"]:focus{outline:none}

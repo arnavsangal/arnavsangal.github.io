@@ -87,10 +87,9 @@
     const s = fill(t, 10, 10); s.near = near; return s;
   }
 
-  const wide = word(['ARNAV'], DARK, ACCENT), tall = word(['AR', 'NAV'], DARK, ACCENT);
-  const pics = [wide, tests(), orders(), passages()];
+  const name = word(['ARNAV'], DARK, ACCENT);
+  const pics = [name, tests(), orders(), passages()];
   const BG = [MAIN, SOFT, PAPER, DARK].map(rgb);
-  const pt = {};
 
   const hero = document.querySelector('.hero');
   const heroTop = () => still ? hero.querySelector('div').offsetTop : hero.offsetTop;
@@ -98,11 +97,17 @@
   function place(pic, k, W, H) {
     const small = W <= 820, gut = Math.max(W * .05, 20, W / 2 - 620);
     let x, y, w, h;
-    if (k === 0) { x = gut; w = W - gut * 2; y = 88; h = small ? Math.min(H * .36, heroTop() - y - 24) : H * .47; }
+    if (k === 0) {
+      x = gut; w = W - gut * 2; y = 88; h = H * .47;
+      if (small) { // one line, with taller tiles, centred between the header and the headline
+        const u = w / pic.w, top = 84, room = heroTop() - 24 - top, v = Math.min(u * 1.9, room / pic.h);
+        return { u: Math.min(u, v * 1.4), v, x, y: top + (room - pic.h * v) / 2 };
+      }
+    }
     else if (small) { x = gut; w = W - gut * 2; y = 82; h = H * .53 - 82 - 28; }
     else { x = W * .5; w = W - gut - x; y = H * .16; h = H * .72; }
     const u = Math.min(w / pic.w, h / pic.h);
-    return { u, x: k === 0 ? x : x + (w - pic.w * u) / 2, y: y + (h - pic.h * u) / 2 };
+    return { u, v: u, x: k === 0 ? x : x + (w - pic.w * u) / 2, y: y + (h - pic.h * u) / 2 };
   }
 
   function size(cv) {
@@ -115,7 +120,6 @@
   // P is the scene position: 0 name, 1 tests, 2 orders, 3 passages. intro: 0 scattered to 1 assembled.
   function draw(cv, P, intro = 1, mouse) {
     const [g, W, H] = size(cv);
-    pics[0] = W <= 820 ? tall : wide;
     const k = Math.min(2, Math.floor(P)), f = P - k;
     const A = pics[k], B = pics[k + 1], a = place(A, k, W, H), b = place(B, k + 1, W, H);
     g.fillStyle = mixRgb(BG[k], BG[k + 1], ease(clamp(f * 1.6 - .3)));
@@ -125,17 +129,17 @@
     if (link) {
       g.strokeStyle = MAIN; g.lineWidth = 2;
       for (const p of pics[3].near) {
-        const x = b.x + Q[0] * b.u, y = b.y + Q[1] * b.u;
+        const x = b.x + Q[0] * b.u, y = b.y + Q[1] * b.v;
         g.beginPath(); g.moveTo(x, y);
-        g.lineTo(mix(x, b.x + (p.x + .21) * b.u, link), mix(y, b.y + (p.y + .21) * b.u, link)); g.stroke();
+        g.lineTo(mix(x, b.x + (p.x + .21) * b.u, link), mix(y, b.y + (p.y + .21) * b.v, link)); g.stroke();
       }
     }
     for (let i = 0; i < N; i++) {
       const s = A.tiles[i], e = B.tiles[i], n = noise(i), m = noise(i + 900);
       const t = ease(clamp(f * 1.5 - n * .5)), arc = Math.sin(t * Math.PI);
-      let w = mix(s.w * a.u, e.w * b.u, t), h = mix(s.h * a.u, e.h * b.u, t);
+      let w = mix(s.w * a.u, e.w * b.u, t), h = mix(s.h * a.v, e.h * b.v, t);
       let x = mix(a.x + s.x * a.u, b.x + e.x * b.u, t) + w / 2 + arc * (m - .5) * W * .22;
-      let y = mix(a.y + s.y * a.u, b.y + e.y * b.u, t) + h / 2 + arc * (n - .5) * H * .4;
+      let y = mix(a.y + s.y * a.v, b.y + e.y * b.v, t) + h / 2 + arc * (n - .5) * H * .4;
       let r = arc * (m - .5) * 5;
       if (intro < 1) {
         const o = 1 - ease(clamp(intro * 1.6 - n * .6));
@@ -251,6 +255,19 @@
     draw(cv, 0, 1);
     queue();
   }
+
+  // Phone menu
+  const menu = document.getElementById('menu'), links = document.getElementById('links');
+  const toggle = open => {
+    links.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', open);
+    menu.firstChild.textContent = open ? 'Close' : 'Menu';
+  };
+  menu.addEventListener('click', () => toggle(!links.classList.contains('open')));
+  document.addEventListener('click', e => { if (!menu.contains(e.target) && (e.target.closest('nav a') || !e.target.closest('nav'))) toggle(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && links.classList.contains('open')) { toggle(false); menu.focus(); }
+  });
 
   const copy = document.getElementById('copy');
   copy.addEventListener('click', async () => {
